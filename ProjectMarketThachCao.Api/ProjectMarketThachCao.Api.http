@@ -1,0 +1,717 @@
+@Host = http://localhost:5206
+@Token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlNWRiYmE1ZS01MWNkLTQ5YmYtOGZkNS01M2Q0MTFlMzFhNTAiLCJlbWFpbCI6InZpbmhfdHVvbmdfY29udHJhY3RvckBleGFtcGxlLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNvbnRyYWN0b3IiLCJleHAiOjE3ODAyMjMxODQsImlzcyI6IlByb2plY3RNYXJrZXRUaGFjaENhbyIsImF1ZCI6IlByb2plY3RNYXJrZXRUaGFjaENhb1VzZXJzIn0.CrZczrbXbzODz0SJ5CuyMrakdjPQ4z3gywNvpNPZm8k
+@TokenAdmin=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiNmZkYjYwNC04ZDg3LTQ2ZWUtOGEyZi0yYTY4ODJhOTg4NzYiLCJlbWFpbCI6ImFkbWluQG1hcmtldHRoYWNoY2FvLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzgwMjI5ODk2LCJpc3MiOiJQcm9qZWN0TWFya2V0VGhhY2hDYW8iLCJhdWQiOiJQcm9qZWN0TWFya2V0VGhhY2hDYW9Vc2VycyJ9.o7ZdXxbbWnb6e1I0RdGNgzKMw4EphoNqrQIxl9kNMTc
+@TokenKhach=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYTY3ZDM1Mi0zOTU3LTQ1MmEtYWRjMS1lOGVmNTc0MmE4N2EiLCJlbWFpbCI6InRlc3RjdXN0b21lcl9uZXdAZXhhbXBsZS5jb20iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDIyMzA2MiwiaXNzIjoiUHJvamVjdE1hcmtldFRoYWNoQ2FvIiwiYXVkIjoiUHJvamVjdE1hcmtldFRoYWNoQ2FvVXNlcnMifQ.gOO1aJyOgChebB1LE4eaAN7iT5j-_zVKbr7oPKGvhJg
+@ID=7313135c-4e13-4726-a1d9-623297aff8e8
+@QUOTE_ID=4fc44dc0-0373-4fab-8772-5491d95267ff
+@CONTRACT_ID=E5DBBA5E-51CD-49BF-8FD5-53D411E31A50
+@PROJECT_ID=b8552e72-a36a-46d8-bf4b-aefc14709550
+@scheduleId=d63fc0ce-2c07-4b18-862e-2923201d3a6f
+@PAYMENT_ID=5586e279-dfcb-4b5d-9b53-9ff740cad398
+
+@DISHPUT_ID=347c5fa6-17ae-487b-8ba5-09bc3441dab2
+### ============================================================================
+### MODULE 1: AUTHENTICATION & PROFILES
+### ============================================================================
+### Khởi tạo tài khoản Admin
+POST {{Host}}/api/auth/seed-admin
+Content-Type: application/json
+
+### 1. Đăng ký tài khoản Khách hàng
+POST {{Host}}/api/auth/register-customer
+Content-Type: application/json
+
+{
+  "email": "testcustomer_new@example.com",
+  "fullName": "Bùi Văn Quy Customer",
+  "phone": "0987654321",
+  "password": "Testpassword123!"
+}
+
+### 2. Đăng ký tài khoản Chủ thầu
+POST {{Host}}/api/auth/register-contractor
+Content-Type: application/json
+
+{
+  "email": "vinh_tuong_contractor@example.com",
+  "fullName": "Thạch Cao Vĩnh Tường",
+  "phone": "0123456789",
+  "password": "ContractorPassword123!",
+  "companyName": "Công Ty Thạch Cao Vĩnh Tường"
+}
+
+### 3. Đăng nhập để lấy Access Token & Refresh Token
+POST {{Host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "vinh_tuong_contractor@example.com",
+  "password": "ContractorPassword123!"
+}
+### Đăng nhập tài khoản Admin để lấy Access Token & Refresh Token
+POST {{Host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@marketthachcao.com",
+  "password": "Admin@123"
+}
+### Đăng nhập tài khoản Khách hàng để lấy Access Token & Refresh Token
+POST {{Host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testcustomer_new@example.com",
+  "password": "Testpassword123!"
+}
+### 4. Refresh Token (Đổi Refresh Token lấy Access Token mới)
+POST {{Host}}/api/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "f4035984a30c4cd388ea3ed0d3d29aeb"
+}
+
+### 5. Đổi mật khẩu (Yêu cầu Token ở Header)
+PUT {{Host}}/api/auth/change-password
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "oldPassword": "ContractorPassword123!",
+  "newPassword": "ContractorPassword999!"
+}
+
+### 6. Cập nhật hồ sơ Khách hàng (Yêu cầu Token)
+PUT {{Host}}/api/customer/profile
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "fullName": "Bùi Văn Quy Cập Nhật",
+  "phone": "0987654321",
+  "avatarUrl": "/uploads/customer_avatar.png",
+  "provinceCode": "HN",
+  "districtCode": "CG",
+  "wardCode": "DichVong",
+  "streetAddress": "123 Cầu Giấy"
+}
+
+### 7. Cập nhật hồ sơ Nhà thầu (Yêu cầu Token)
+PUT {{Host}}/api/contractor/profile
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "fullName": "Vĩnh Tường Group",
+  "phone": "0123456789",
+  "avatarUrl": "/uploads/vinhtuong_logo.png",
+  "companyName": "Tập Đoàn Thạch Cao Vĩnh Tường",
+  "description": "Nhà thầu thạch cao số 1 Việt Nam",
+  "provinceCode": "HP",
+  "districtCode": "HB",
+  "wardCode": "CatBa",
+  "streetAddress": "456 Đường Cát Bà"
+}
+
+
+### ============================================================================
+### MODULE 2: MARKETPLACE & CRM LEADS (PHÂN TRANG TOÀN CỤC)
+### ============================================================================
+
+### 1. Khách hàng tạo yêu cầu tìm thợ mới (Yêu cầu Token)
+POST {{Host}}/api/marketplace/requests
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "title": "Thi công thạch cao LÀm trần giật cấp phòng khách",
+  "description": "Cần thợ thạch cao thi công khung xương Vĩnh Tường trần giật cấp 3 lớp diện tích 50m2.",
+  "area": 50,
+  "budget": 15000000,
+  "provinceCode": "HN",
+  "districtCode": "CG",
+  "wardCode": "DichVong",
+  "streetAddress": "Số 15 Cầu Giấy"
+}
+
+### 2. Khách hàng SỬA bài đăng (Yêu cầu Token - Khi còn Open)
+PUT {{Host}}/api/marketplace/requests/{{ID}}
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "title": "Thi công thạch cao trần giật cấp phòng khách (Tăng ngân sách)",
+  "description": "Cần thợ gấp thi công trần giật cấp biệt thự, vật tư Vĩnh Tường cao cấp.",
+  "area": 55,
+  "budget": 18000000,
+  "provinceCode": "HN",
+  "districtCode": "CG",
+  "wardCode": "DichVong",
+  "streetAddress": "Số 5 Cầu Giấy"
+}
+
+### 3. Khách hàng HỦY bài đăng (Soft Delete - Yêu cầu Token)
+DELETE {{Host}}/api/marketplace/requests/{{ID}}
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+### 4. Xem danh sách yêu cầu (Public - Có Phân Trang ?pageIndex=1&pageSize=20)
+GET {{Host}}/api/marketplace/requests?status=1&provinceCode=HN&pageIndex=1&pageSize=20
+Accept: application/json
+
+### 5. Chủ thầu xem danh sách Leads trong CRM (Yêu cầu Token - Có Phân Trang)
+# @name getListLeads
+GET {{Host}}/api/marketplace/leads?pageIndex=1&pageSize=20
+Authorization: Bearer {{Token}}
+Accept: application/json
+
+### 6. Chủ thầu cập nhật tiến trình Lead (Ví dụ: Từ Mới -> Đang liên hệ -> Khảo sát)
+PUT {{Host}}/api/marketplace/leads/{{getListLeads.response.body.items[0].leadId}}/status
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "status": 3
+}
+
+
+### ============================================================================
+### MODULE 3: BÁO GIÁ & HỢP ĐỒNG (QUOTES & CONTRACTS)
+### ============================================================================
+
+### 1. Chủ thầu gửi báo giá (Yêu cầu Token)
+POST {{Host}}/api/marketplace/quotes
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "requestId": "{{ID}}",
+  "totalAmount": 17500000,
+  "validUntil": "2026-06-30T00:00:00Z",
+  "items": [
+    {
+      "itemName": "Khung xương thạch cao Vĩnh Tường",
+      "quantity": 55,
+      "unitPrice": 200000
+    },
+    {
+      "itemName": "Tấm thạch cao Gyproc tiêu chuẩn",
+      "quantity": 55,
+      "unitPrice": 120000
+    }
+  ]
+}
+
+### 2. Xem danh sách báo giá của một yêu cầu
+GET {{Host}}/api/marketplace/quotes/{{ID}}
+Authorization: Bearer {{Token}}
+Accept: application/json
+
+### 3. Khách hàng phê duyệt báo giá (Status = 2)
+POST {{Host}}/api/marketplace/quotes/{{QUOTE_ID}}/status
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+### 4. Tạo hợp đồng thi công thạch cao
+POST {{Host}}/api/projects/contracts
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "quoteId": "{{QUOTE_ID}}",
+  "projectName": "Dự án thi công thạch cao biệt thự nhà anh Quy",
+  "startDate": "2026-07-01T00:00:00Z",
+  "endDate": "2026-07-15T00:00:00Z"
+}
+
+### 5. Xuất hợp đồng thành file PDF đính kèm để tải về
+GET {{Host}}/api/projects/contracts/{{CONTRACT_ID}}/export-pdf
+Authorization: Bearer {{Token}}
+Accept: application/pdf
+
+
+### ============================================================================
+### MODULE 4: DỰ ÁN ERP & BẢO HÀNH (PROJECTS & WARRANTIES)
+### ============================================================================
+
+### 1. Tạo dự án từ hợp đồng đã ký
+POST {{Host}}/api/projects
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "contractId": "{{CONTRACT_ID}}",
+  "startDate": "2026-06-01T00:00:00Z",
+  "endDate": "2026-06-15T00:00:00Z"
+}
+
+### 2. Xem danh sách dự án (Có Phân Trang, Tự động lọc theo vai trò đăng nhập)
+GET {{Host}}/api/projects?pageIndex=1&pageSize=20
+Authorization: Bearer {{Token}}
+Accept: application/json
+
+### 3. Thêm tác vụ công việc thi công
+POST {{Host}}/api/projects/{{PROJECT_ID}}/tasks
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "taskTemplateId": "7d9e4a3b-287c-401f-bf3a-cd43a75a7c29",
+  "customTaskName": "Đóng tấm trần phòng khách biệt thự",
+  "startDate": "2026-06-05T00:00:00Z",
+  "endDate": "2026-06-07T00:00:00Z"
+}
+
+### 4. Đóng dự án (Nghiệm thu -> Chuyển Status = 4 & Tự động sinh bảo hành 12 tháng)
+PUT {{Host}}/api/projects/{{PROJECT_ID}}/status
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "status": 4
+}
+
+
+### ============================================================================
+### MODULE 5: TÀI CHÍNH & PHẢN HỒI GATEWAY (PAYMENTS & CALLBACKS)
+### ============================================================================
+
+### 1. Lập kế hoạch các đợt thanh toán
+POST {{Host}}/api/finance/schedules
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "projectId": "{{PROJECT_ID}}",
+  "phaseName": "Đợt 1: Thanh toán tạm ứng vật tư 30%",
+  "amount": 5400000,
+  "dueDate": "2026-06-01T00:00:00Z"
+}
+
+### 2. Lấy danh sách các đợt thanh toán của dự án (Yêu cầu Token)
+GET {{Host}}/api/finance/projects/{{PROJECT_ID}}/schedules
+Authorization: Bearer {{Token}}
+Accept: application/json
+
+### 3. Tạo URL thanh toán qua cổng VNPAY/MoMo (Trả về URL để khách hàng thanh toán)
+
+POST {{Host}}/api/finance/payments/create-url
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "scheduleId": "{{scheduleId}}",
+  "amount": 5400000,
+  "orderInfo": "Thanh toan tam ung 30% cho Vĩnh Tường"
+}
+### 2. Phản hồi IPN/Callback từ cổng VNPAY/MoMo báo thanh toán thành công
+POST {{Host}}/api/finance/payments/callback
+Content-Type: application/json
+
+{
+  "paymentId": "YOUR_PAYMENT_RECORD_ID_HERE",
+  "success": true,
+  "transactionNo": "VNPAY-20260530-999888"
+}
+
+### 3. API hoàn trả tiền cọc/hoàn tiền dự án (Tự động trừ trực tiếp vào statistics)
+POST {{Host}}/api/finance/payments/YOUR_PAYMENT_RECORD_ID_HERE/refund
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+### 4. Xuất hóa đơn/Phiếu thu của dự án thành file PDF để tải về
+GET {{Host}}/api/finance/projects/YOUR_PROJECT_ID_HERE/export-invoice
+Authorization: Bearer {{Token}}
+Accept: application/pdf
+
+### 5. Chủ thầu xuất báo cáo doanh thu tháng/năm ra file Excel (Excel-compatible CSV)
+GET {{Host}}/api/contractor/statistics/export-excel
+Authorization: Bearer {{Token}}
+Accept: text/csv
+
+
+### ============================================================================
+### MODULE 6: ĐÁNH GIÁ, KHIẾU NẠI & HỆ THỐNG CHAT
+### ============================================================================
+
+### 1. Khách hàng đánh giá chất lượng thợ
+POST {{Host}}/api/support/reviews
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "projectId": "YOUR_PROJECT_ID_HERE",
+  "rating": 5,
+  "comment": "Chủ thầu làm việc rất có trách nhiệm, thạch cao phẳng đẹp!"
+}
+
+### 2. Chủ thầu phản hồi đánh giá của khách (Giống Shopee)
+POST {{Host}}/api/support/reviews/YOUR_REVIEW_ID_HERE/reply
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "replyComment": "Cảm ơn quý khách đã tin tưởng giao hạng mục thi công cho chúng tôi!"
+}
+
+### 3. Đội ngũ Support/Nhà thầu cập nhật trạng thái khiếu nại bảo hành
+PUT {{Host}}/api/support/tickets/YOUR_TICKET_ID_HERE/status
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "status": 3
+}
+
+### 4. Thu hồi tin nhắn chat (clear đính kèm, đổi chữ thành 'Tin nhắn đã bị thu hồi')
+PUT {{Host}}/api/chat/messages/YOUR_MESSAGE_ID_HERE/recall
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+
+### ============================================================================
+### MODULE 7: TÌM KIẾM NHÀ THẦU NÂNG CAO (ADVANCED SEARCH) & ADMIN
+### ============================================================================
+
+### 1. Tìm thợ thạch cao chủ động (Public - keyword, rating, province, phân trang)
+GET {{Host}}/api/contractors/search?keyword=Tường&rating=0&province=HP&pageIndex=1&pageSize=20
+Accept: application/json
+
+### 2. Admin Verify thợ (Tích xanh uy tín)
+POST {{Host}}/api/admin/contractors/YOUR_CONTRACTOR_ID_HERE/verify
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+### 3. Admin khóa/mở khóa tài khoản lừa đảo
+POST {{Host}}/api/admin/users/YOUR_USER_ID_HERE/toggle-status
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+### 4. Admin xem thống kê doanh số trang chủ
+GET {{Host}}/api/admin/dashboard-stats
+Authorization: Bearer {{Token}}
+Accept: application/json
+
+### ============================================================================
+### GIAI ĐOẠN 1: VÍ ĐIỆN TỬ & NẠP TIỀN (WALLETS)
+### ============================================================================
+
+### 1. Xem số dư ví của tôi (Dùng Token Khách hàng hoặc Chủ thầu)
+GET {{Host}}/api/wallets/my-wallet
+Authorization: Bearer {{TokenKhach}}
+Accept: application/json
+
+### 2. Tạo Link Nạp Tiền (VNPAY) - VD Nạp 1,000,000đ
+POST {{Host}}/api/wallets/create-deposit-url
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "amount": 1000000
+}
+
+### 3. Giả lập VNPAY Return (Webhook) để cộng tiền thật vào Ví
+# B1: Lấy TransactionId từ response của API trên (create-deposit-url).
+# B2: Điền vào vnp_TxnRef ở dưới, ví dụ vnp_TxnRef=f4b3...
+GET {{Host}}/api/wallets/vnpay-return?vnp_ResponseCode=00&vnp_TxnRef=YOUR_TRANSACTION_ID_HERE&vnp_TransactionNo=123456789
+Accept: application/json
+
+
+### ============================================================================
+### GIAI ĐOẠN 2: HỒ SƠ NĂNG LỰC (PORTFOLIO)
+### ============================================================================
+
+### 1. Thợ đăng dự án mới (Cần Token Thợ)
+POST {{Host}}/api/portfolio
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "title": "Thi công trần thạch cao biệt thự Vinhomes",
+  "description": "Làm trần thả và vách ngăn phòng khách, phòng ngủ. Sử dụng khung xương Vĩnh Tường cao cấp.",
+  "totalArea": 120.5,
+  "totalCost": 45000000,
+  "completionDate": "2026-05-20T00:00:00Z",
+  "images": [
+    {
+      "imageUrl": "https://example.com/images/tran-thach-cao-1.jpg",
+      "caption": "Phòng khách sau khi hoàn thiện",
+      "isCover": true
+    },
+    {
+      "imageUrl": "https://example.com/images/tran-thach-cao-2.jpg",
+      "caption": "Phòng ngủ thi công",
+      "isCover": false
+    }
+  ]
+}
+
+### 2. Xem danh sách Portfolio của 1 thợ
+GET {{Host}}/api/portfolio/contractor/{{CONTRACT_ID}}
+Accept: application/json
+
+
+### ============================================================================
+### GIAI ĐOẠN 3: THANH TOÁN BẢO LÃNH (ESCROW)
+### ============================================================================
+
+### 1. Khách hàng nạp tiền cọc/Thanh toán cho Dự án (Tạo link VNPAY)
+POST {{Host}}/api/escrow/deposit
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "projectId": "{{PROJECT_ID}}",
+  "amount": 5000000
+}
+
+### 2. Giả lập Khách hàng thanh toán VNPAY thành công (Tiền bị GIỮ LẠI - Escrow)
+# Lấy PaymentId từ API trên và điền vào vnp_TxnRef
+GET {{Host}}/api/escrow/vnpay-return?vnp_ResponseCode=00&vnp_TxnRef=YOUR_PAYMENT_ID_HERE&vnp_TransactionNo=987654321
+Accept: application/json
+
+### 3. Khách hàng Bấm XÁC NHẬN NGHIỆM THU -> Giải ngân cho Thợ
+# Chỉ gọi được khi Payment đang ở trạng thái Hold (Status = 1)
+POST {{Host}}/api/escrow/d9515225-7fdf-4860-9401-74c47cfc14a8/release
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+
+### ============================================================================
+### GIAI ĐOẠN 5: HỆ THỐNG KHIẾU NẠI & TRANH CHẤP (DISPUTES)
+### ============================================================================
+
+### 1. Khách hàng hoặc Thợ BÁO CÁO SỰ CỐ / KHIẾU NẠI (Payment Status = 4: Disputed)
+# Lưu ý: Thay PaymentId bằng Payment đang ở trạng thái Hold (Status = 1)
+POST {{Host}}/api/dispute/raise
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "paymentId": "{{PAYMENT_ID}}",
+  "reason": "Thợ thi công sai bản vẽ, dùng thạch cao dỏm Vĩnh Tường thành hàng nhái, yêu cầu hoàn tiền đợt 1.",
+  "evidenceUrls": [
+    "https://example.com/anh_thuc_te_1.jpg",
+    "https://example.com/anh_hop_dong_vi_pham.jpg"
+  ]
+}
+
+### 2. Admin PHÂN XỬ TRANH CHẤP - HÀNH ĐỘNG 1: HOÀN TIỀN CHO KHÁCH (REFUND)
+# Lưu ý: Thay YOUR_DISPUTE_ID_HERE bằng ID nhận được từ API trên
+POST {{Host}}/api/dispute/{{DISHPUT_ID}}/resolve
+Authorization: Bearer {{TokenAdmin}}
+Content-Type: application/json
+
+{
+  "action": "Refund",
+  "adminNote": "Đã xem xét bằng chứng. Chủ thầu vi phạm hợp đồng vật tư. Hệ thống đóng băng và Kế toán sẽ hoàn trả tiền cho khách hàng."
+}
+
+### 3. Admin PHÂN XỬ TRANH CHẤP - HÀNH ĐỘNG 2: ÉP GIẢI NGÂN CHO THỢ (RELEASE)
+# Dùng API này nếu khách cố tình bùng tiền, Admin xem xét thấy thợ làm đúng.
+POST {{Host}}/api/dispute/{{DISHPUT_ID}}/resolve
+Authorization: Bearer {{TokenAdmin}}
+Content-Type: application/json
+
+{
+  "action": "Release",
+  "adminNote": "Công trình đã hoàn thiện đúng hợp đồng, khách hàng cố tình không nghiệm thu. Quyết định: Giải ngân 95% vào ví của thợ."
+}
+
+### 4. Admin GỬI TIN NHẮN VÀO PHÒNG CHAT CỦA KHIẾU NẠI
+# Dùng API này để Admin tra khảo cả 2 bên Khách và Thợ
+POST {{Host}}/api/dispute/{{DISHPUT_ID}}/chat
+Authorization: Bearer {{TokenAdmin}}
+Content-Type: application/json
+
+{
+  "content": "Chào hai bạn, tôi là Admin đang xử lý khiếu nại này. Yêu cầu Chủ thầu giải thích tại sao lại dùng vật tư sai hợp đồng?"
+}
+
+### 5. Admin XEM LẠI TOÀN BỘ LỊCH SỬ CHAT CỦA KHIẾU NẠI (Bao gồm tin nhắn của Khách, Thợ và Admin)
+GET {{Host}}/api/dispute/{{DISHPUT_ID}}/chat
+Authorization: Bearer {{TokenAdmin}}
+
+### 3b. Admin PHÂN XỬ TRANH CHẤP - HÀNH ĐỘNG 3: CUSTOM (PHÂN CHIA TÙY CHỈNH)
+# Dùng API này khi Admin muốn chia tiền % cho hai bên sau khi thỏa thuận.
+POST {{Host}}/api/dispute/YOUR_DISPUTE_ID_HERE/resolve
+Authorization: Bearer {{TokenAdmin}}
+Content-Type: application/json
+
+{
+  "action": "Custom",
+  "adminNote": "Hai bên đã đồng ý phương án hòa giải. Chủ thầu nhận 50% tiền thi công phần đã làm. Khách hàng nhận lại 45%. Sàn thu 5% phí phân xử.",
+  "customContractorPercent": 50,
+  "customCustomerPercent": 45
+}
+### 4. ĐĂNG YÊU CẦU THI CÔNG (CHỈ ĐỊNH THẦU - DIRECT HIRE)
+# Dùng API này khi khách hàng muốn chỉ định đích danh một thợ (không đẩy ra chợ Lead công khai)
+POST {{Host}}/api/marketplace/requests
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "title": "Làm trần thạch cao phòng ngủ (Làm lại với thợ cũ)",
+  "description": "Làm tiếp phòng ngủ cho tôi nhé anh thợ quen.",
+  "area": 30,
+  "budget": 5000000,
+  "streetAddress": "Số 10 Lê Lợi",
+  "targetContractorId": "9EC731E4-33CD-4F0A-AF5C-C9297C1AE7DC"
+}
+@REQUEST_ID=13e93778-265f-4762-81e8-87bfe77e9e88
+### Lấy danh sách các yêu cầu của Khách hàng (Tìm RequestId ở đây)
+GET {{Host}}/api/marketplace/requests/my-requests
+Authorization: Bearer {{TokenKhach}}
+### [TH?] MUA LEAD T? KHCH HNG (PHASE 4)
+# Tr? 50.000 VN trong  c?a Th?.
+POST {{Host}}/api/marketplace/requests/{{REQUEST_ID}}/buy
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+
+### [TH?] N?P TI?N TEST B? QUA VNPAY
+# D�ng d? n?p n�ng 500k v�o v� Th? d? test Mua Lead
+POST {{Host}}/api/wallets/test-topup
+Authorization: Bearer {{TokenTho}}
+Content-Type: application/json
+
+{
+  "amount": 500000
+}
+
+
+### [ALL] N?P TI?N V�O V� QUA VNPAY (REAL FLOW)
+# D�ng d? l?y link thanh to�n th?t. Click link tr? v?, d�ng tr�nh duy?t d? thanh to�n Sandbox
+POST {{Host}}/api/wallets/create-deposit-url
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "amount": 5000000
+}
+
+
+### [ALL] Y�U C?U R�T TI?N (Ghi nh?n STK)
+POST {{Host}}/api/wallets/withdraw
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "amount": 500000,
+  "bankName": "Vietcombank",
+  "accountNumber": "0123456789",
+  "accountName": "NGUYEN VAN A"
+}
+
+### [ADMIN] X�C NH?N �� CHUY?N KHO?N (Duy?t R�t Ti?n)
+# Thay {{TRANSACTION_ID}} b?ng TransactionId tr? v? t? API r�t ti?n ? tr�n
+POST {{Host}}/api/wallets/transactions/{{TRANSACTION_ID}}/approve-withdrawal
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{}
+
+
+### [KHACH HANG] THANH TO�N ESCROW T? V� (M?c d?nh)
+# S? b�o l?i n?u v� kh�ng d? ti?n
+POST {{Host}}/api/escrow/deposit
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "projectId": "{{PROJECT_ID}}",
+  "amount": 5000000,
+  "paymentMethod": "WALLET"
+}
+
+### [KHACH HANG] THANH TO�N ESCROW QUA VNPAY
+# Sinh link VNPAY kh�ng c?n quan t�m s? du v�
+POST {{Host}}/api/escrow/deposit
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "projectId": "{{PROJECT_ID}}",
+  "amount": 5000000,
+  "paymentMethod": "VNPAY"
+}
+
+
+### [THO] T?O PORTFOLIO M?I
+POST {{Host}}/api/portfolio
+Authorization: Bearer {{TokenTho}}
+Content-Type: application/json
+
+{
+  "title": "L�m tr?n nh� anh Qu�n qu?n 1",
+  "description": "Tr?n th?ch cao ch�m gi?t c?p c?c d?p",
+  "totalArea": 50.5,
+  "totalCost": 15000000,
+  "completionDate": "2026-05-20T00:00:00"
+}
+
+### [THO] UPLOAD ?NH PORTFOLIO (S? d?ng multipart/form-data trong Postman ho?c Insomnia)
+# Vui l�ng d�ng Postman/Insomnia d? test API n�y v� file .http kh� gi? l?p form-data file
+# POST {{Host}}/api/portfolio/{{PORTFOLIO_ID}}/images
+# Body: form-data, Key = 'images', Type = File
+
+### [ALL] XEM DANH S�CH PORTFOLIO C?A TH?
+GET {{Host}}/api/portfolio/contractors/{{CONTRACTOR_ID}}
+
+### [KHACH] ��NH GI� D? �N (Sau khi d� ho�n th�nh)
+POST {{Host}}/api/reviews/projects/{{PROJECT_ID}}
+Authorization: Bearer {{TokenKhach}}
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Th? l�m r?t c� t�m, d?n d?p s?ch s?."
+}
+
+### [THO] PH?N H?I ��NH GI� C?A KH�CH
+PUT {{Host}}/api/reviews/{{REVIEW_ID}}/reply
+Authorization: Bearer {{TokenTho}}
+Content-Type: application/json
+
+{
+  "replyComment": "C?m on anh Qu�n d� tin tu?ng!"
+}
+
+### [ALL] XEM ��NH GI� C?A TH?
+GET {{Host}}/api/reviews/contractors/{{CONTRACTOR_ID}}
+
+
+### [ADMIN] L?Y DANH S�CH TRANH CH?P
+GET {{Host}}/api/dispute
+Authorization: Bearer {{TokenAdmin}}
+
+### [ADMIN] TH?NG K� DASHBOARD
+GET {{Host}}/api/admin/dashboard
+Authorization: Bearer {{TokenAdmin}}
+
+### [ADMIN] QU?N L� NGU?I D�NG
+GET {{Host}}/api/admin/users
+Authorization: Bearer {{TokenAdmin}}
+
+### [ADMIN] KH�A / M? KH�A NGU?I D�NG (Thay USER_ID_CAN_KHOA b?ng ID th?c)
+PUT {{Host}}/api/admin/users/{{USER_ID_CAN_KHOA}}/status
+Authorization: Bearer {{TokenAdmin}}
+
+### [ADMIN] DUY?T H? SO NH� TH?U (KYC)
+PUT {{Host}}/api/admin/contractors/{{CONTRACTOR_ID}}/kyc?verified=true
+Authorization: Bearer {{TokenAdmin}}
+
+
+### [NOTIFICATIONS] L?Y DANH S�CH TH�NG B�O
+GET {{Host}}/api/notifications?limit=20
+Authorization: Bearer {{TokenAdmin}}
+
+### [NOTIFICATIONS] ��NH D?U T?T C? �� �?C
+PUT {{Host}}/api/notifications/read-all
+Authorization: Bearer {{TokenAdmin}}
+
