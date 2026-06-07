@@ -1,7 +1,15 @@
-
-.env
-.env.*
+# .NET
 bin/
 obj/
+
+# Node
 node_modules/
-.vs/
+
+# Expo
+.expo/
+
+# Nested projects
+**/node_modules/
+**/.expo/
+**/bin/
+**/obj/
